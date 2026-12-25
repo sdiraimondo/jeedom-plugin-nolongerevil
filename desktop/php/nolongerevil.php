@@ -117,10 +117,16 @@ $eqLogics = eqLogic::byType($plugin->getId());
 							<legend><i class="fas fa-cloud"></i> {{Paramètres No Longer Evil}}</legend>
 							<div class="form-group">
 								<label class="col-sm-4 control-label">{{Device ID}}
-									<sup><i class="fas fa-question-circle tooltips" title="{{ID du device NLE (UUID), visible via GET /api/v1/devices}}"></i></sup>
+									<sup><i class="fas fa-question-circle tooltips" title="{{ID du device NLE (UUID) — utilisez le bouton Lister pour recuperer l'ID de vos thermostats}}"></i></sup>
 								</label>
 								<div class="col-sm-6">
-									<input type="text" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="device_id" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+																		<div class="input-group">
+										<input type="text" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="device_id" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+										<span class="input-group-btn">
+											<a class="btn btn-default" id="bt_listNleDevices" title="{{Lister mes thermostats NLE}}"><i class="fas fa-list"></i> {{Lister}}</a>
+										</span>
+									</div>
+									<div id="nleDevicesList" style="margin-top:5px;"></div>
 								</div>
 							</div>
 							<div class="form-group">

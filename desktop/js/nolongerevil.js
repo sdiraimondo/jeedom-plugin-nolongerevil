@@ -113,3 +113,46 @@ $('#bt_testNleConnection').off('click').on('click', function () {
     }
   })
 })
+
+$('#bt_listNleDevices').off('click').on('click', function () {
+  var $container = $('#nleDevicesList')
+  $container.html('<i class="fas fa-spinner fa-spin"></i> {{Chargement des thermostats NLE…}}')
+  $.ajax({
+    type: 'POST',
+    url: 'plugins/nolongerevil/core/ajax/nolongerevil.ajax.php',
+    data: { action: 'listDevices' },
+    dataType: 'json',
+    error: function (request, status, error) {
+      handleAjaxError(request, status, error)
+      $container.html('')
+    },
+    success: function (data) {
+      if (data.state != 'ok') {
+        $('#div_alert').showAlert({ message: data.result, level: 'danger' })
+        $container.html('')
+        return
+      }
+      var devices = (data.result && data.result.devices) ? data.result.devices : []
+      if (devices.length == 0) {
+        $container.html('<div class="alert alert-warning" style="margin-bottom:0;">{{Aucun thermostat trouve sur le compte NLE}}</div>')
+        return
+      }
+      var html = '<div class="list-group" style="margin-bottom:0;">'
+      for (var i = 0; i < devices.length; i++) {
+        var d = devices[i]
+        html += '<a href="#" class="list-group-item nleDevicePick cursor" data-device-id="' + d.id + '">'
+        html += '<i class="fas fa-thermometer-half"></i> <strong>' + (d.name || 'Thermostat') + '</strong>'
+        html += ' <span class="text-muted">(' + (d.serial || '?') + ')</span>'
+        html += '<br><small class="text-muted">' + d.id + '</small>'
+        html += '</a>'
+      }
+      html += '</div>'
+      $container.html(html)
+      $('.nleDevicePick').off('click').on('click', function (e) {
+        e.preventDefault()
+        $("input.eqLogicAttr[data-l2key='device_id']").val($(this).attr('data-device-id')).trigger('change')
+        $('#div_alert').showAlert({ message: '{{Device ID renseigné}} — pensez à {{Sauvegarder}}', level: 'success' })
+      })
+    }
+  })
+})
